@@ -69,3 +69,20 @@ Visual direction from the November 2026 conversation:
 
 ## Import rule
 Keep recovered originals, reconstructed notes, and newly written implementation clearly separated. Do not silently replace historical source with reconstructed code. Preserve provenance and note incomplete artifacts.
+
+
+## December 3, 2026 implementation update
+
+A new Vite scaffold and modular first-pass implementation have now been added at the repository root and under `src/`. The README and `docs/RECOVERY-AND-UPGRADE-LOG.md` describe the current implementation and its limits.
+
+This is a new reconstruction based on the recovered behavior and the documented upgrade list. It does not replace or claim to restore the missing verbatim September Vite source. The recovered HTML document and CSS remain preserved under `archive/`.
+
+Implemented in this pass:
+- Pointer Events for press / release interaction.
+- Audio capture lifecycle management and cleanup.
+- Deterministic geometry derived from sampled values.
+- Local storage at `mandal-app-sessions-v2` with guarded legacy-key migration.
+- Modular Vite structure, including the previously missing `audio.js`.
+- Session / master views, PNG export, and local archive clearing.
+
+Not yet reconciled: the original PRD, developer task list, UX/UI brief, practitioner guide, geometry model, privacy / anti-overuse principles, Launch Bridge Packet, and any newer HTTP/HTML prototype or developer handoffs. Add those source documents as-is when supplied, then compare their requirements against this implementation. No deployment or local build verification has been performed in this GitHub-only pass.
