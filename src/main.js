@@ -19,6 +19,7 @@ const store = createStore({
 
 let pointerId = null;
 let resizeObserver = null;
+let audioStartPromise = null;
 const audio = createAudioCapture(
   (sample) => {
     store.setState({ lastSample: sample });
@@ -54,7 +55,9 @@ async function beginRecording(event) {
     ui.voice.classList.add('active');
     ui.instruction.textContent = 'Recording… release to process';
     setStatus('Microphone active');
-    await audio.start();
+    audioStartPromise = audio.start();
+    await audioStartPromise;
+    if (!store.getState().recording) await audio.stop();
   } catch (error) {
     store.setState({ recording: false, currentSession: null });
     ui.voice.classList.remove('active');
@@ -66,7 +69,11 @@ async function beginRecording(event) {
 async function endRecording() {
   const state = store.getState();
   if (!state.recording) return;
+  if (audioStartPromise) {
+    try { await audioStartPromise; } catch {}
+  }
   const samples = await audio.stop();
+  audioStartPromise = null;
   const ended = Date.now();
   const session = {
     ...state.currentSession,
