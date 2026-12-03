@@ -72,6 +72,12 @@ async function endRecording() {
   if (audioStartPromise) {
     try { await audioStartPromise; } catch {}
   }
+  const latest = store.getState();
+  if (!latest.recording || !latest.currentSession) {
+    await audio.stop();
+    audioStartPromise = null;
+    return;
+  }
   const samples = await audio.stop();
   audioStartPromise = null;
   const ended = Date.now();
